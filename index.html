@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rockstar Watts | Clean Energy for Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080c0a;
+    --deep: #0d1410;
+    --panel: #131a16;
+    --gold: #c9a84c;
+    --gold-light: #e6c97a;
+    --gold-dim: rgba(201,168,76,0.18);
+    --teal: #2ec4a5;
+    --teal-dim: rgba(46,196,165,0.12);
+    --steel: #1e2820;
+    --mist: #7a8c82;
+    --white: #f0ede6;
+    --cream: #e8e0ce;
+    --overlay: rgba(8,12,10,0.72);
+    --overlay-heavy: rgba(8,12,10,0.88);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: left 0.12s ease, top 0.12s ease;
+  }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(8,12,10,0.96) 60%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.75rem; letter-spacing: 0.12em; color: var(--white);
+    cursor: pointer; display: flex; align-items: center; gap: 10px;
+  }
+  .logo span { color: var(--gold); }
+  .logo-bolt {
+    width: 20px; height: 20px; background: var(--gold);
+    clip-path: polygon(60% 0%, 40% 45%, 65% 45%, 38% 100%, 60% 55%, 35% 55%);
+  }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--mist); text-decoration: none; transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold) !important; color: #080c0a !important;
+    padding: 10px 22px !important; font-weight: 700 !important;
+    transition: background 0.2s, transform 0.15s !important;
+    clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important;
+  }
+  .nav-cta:hover { background: var(--teal) !important; color: #080c0a !important; transform: translateY(-1px); }
+
+  /* ─── PAGE 1 ─── */
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  /* BG image — African Rift Valley / landscape */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    filter: brightness(0.35) saturate(0.6);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 160px 60px 80px;
+    position: relative; z-index: 2;
+    background: linear-gradient(to right, rgba(8,12,10,0.85), transparent);
+  }
+  .hero-tag {
+    font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); display: block; }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 8.5vw, 8.5rem);
+    line-height: 0.9; letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-title .teal { color: var(--teal); }
+  .hero-desc {
+    font-size: 0.82rem; line-height: 1.9; color: #9aaa9f;
+    max-width: 420px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    background: var(--gold); color: #080c0a; font-weight: 700;
+    padding: 15px 34px; border: none; cursor: pointer;
+    clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    background: transparent; color: var(--white); font-weight: 400;
+    padding: 15px 34px; border: 1px solid rgba(255,255,255,0.18); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 64px 48px;
+  }
+  .hero-stat-block { display: flex; gap: 40px; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: var(--gold-light); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mist); margin-top: 4px;
+  }
+
+  .scroll-line {
+    position: absolute; right: 32px; bottom: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 3;
+  }
+  .scroll-line span { font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; color: #555; writing-mode: vertical-rl; }
+  .scroll-line-bar { width: 1px; height: 56px; background: #2a3530; position: relative; overflow: hidden; }
+  .scroll-line-bar::after {
+    content: ''; position: absolute;
+    width: 1px; height: 28px; background: var(--gold);
+    animation: scrolldown 1.8s ease-in-out infinite;
+  }
+  @keyframes scrolldown { 0% { top: -28px; } 100% { top: 80px; } }
+
+  /* MARQUEE */
+  .marquee-track { background: var(--gold); overflow: hidden; padding: 12px 0; white-space: nowrap; }
+  .marquee-inner { display: inline-flex; animation: marquee 24s linear infinite; }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.2em; color: #1a1208;
+    padding: 0 28px; display: flex; align-items: center; gap: 14px;
+  }
+  .marquee-dot { width: 5px; height: 5px; background: rgba(0,0,0,0.3); border-radius: 50%; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ABOUT */
+  .about-section {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+    align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    filter: brightness(0.12) saturate(0.4);
+  }
+  .about-section > * { position: relative; z-index: 1; }
+  .section-tag {
+    font-size: 0.63rem; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before { content: ''; width: 22px; height: 1px; background: var(--gold); display: block; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+    line-height: 0.95; margin-bottom: 24px;
+  }
+  .section-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--gold); }
+  .section-body { font-size: 0.8rem; line-height: 1.9; color: #7a8c82; margin-bottom: 20px; }
+  .about-visual {
+    background: rgba(13,20,16,0.85);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 44px;
+    backdrop-filter: blur(8px);
+    clip-path: polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  }
+  .about-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; font-style: italic; line-height: 1.65;
+    color: var(--cream); margin-bottom: 28px;
+  }
+  .about-quote span { color: var(--gold); }
+  .founder-info { display: flex; align-items: center; gap: 14px; }
+  .founder-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: #080c0a; flex-shrink: 0;
+  }
+  .founder-name { font-size: 0.77rem; font-weight: 700; color: var(--white); }
+  .founder-role { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--mist); margin-top: 3px; }
+
+  /* PILLARS */
+  .pillars-section { padding: 80px 60px 120px; }
+  .pillars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .pillar {
+    background: var(--panel); padding: 44px 32px;
+    position: relative; overflow: hidden;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pillar:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .pillar-icon { width: 44px; height: 44px; margin-bottom: 24px; }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem; color: rgba(201,168,76,0.06);
+    position: absolute; top: 12px; right: 20px; line-height: 1;
+  }
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.04em; color: var(--white); margin-bottom: 12px;
+  }
+  .pillar-body { font-size: 0.76rem; line-height: 1.85; color: var(--mist); }
+
+  /* IMPACT */
+  .impact-section {
+    position: relative; overflow: hidden;
+    padding: 80px 60px;
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+  }
+  .impact-section::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    filter: brightness(0.2) saturate(0.5);
+  }
+  .impact-section::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(46,196,165,0.08));
+  }
+  .impact-section > * { position: relative; z-index: 2; }
+  .impact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 3.8vw, 3.8rem); color: var(--white); line-height: 1;
+  }
+  .impact-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--gold); }
+  .impact-metrics { display: flex; gap: 56px; }
+  .metric { display: flex; flex-direction: column; }
+  .metric-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; color: var(--gold-light); line-height: 1; }
+  .metric-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(240,237,230,0.5); margin-top: 4px; }
+
+  /* ─── PAGE 2 ─── */
+  .page2-hero {
+    min-height: 52vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 160px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .page2-hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    filter: brightness(0.22) saturate(0.5);
+  }
+  .page2-hero > * { position: relative; z-index: 1; }
+  .page2-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.8rem, 7vw, 7rem);
+    line-height: 0.9; letter-spacing: 0.02em;
+  }
+  .page2-title span { color: var(--gold); }
+  .page2-sub { font-size: 0.8rem; line-height: 1.8; color: #8a9e93; max-width: 460px; margin-top: 22px; }
+
+  /* MISSION */
+  .mission-section {
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .mission-values { display: flex; flex-direction: column; gap: 2px; }
+  .value-row {
+    padding: 26px 30px; background: var(--panel);
+    display: flex; align-items: flex-start; gap: 22px;
+    transition: background 0.2s; cursor: default; border-left: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .value-row:hover { background: var(--steel); border-left-color: var(--gold); }
+  .value-marker {
+    width: 30px; height: 30px; flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; color: var(--gold);
+  }
+  .value-title { font-size: 0.75rem; font-weight: 700; color: var(--white); margin-bottom: 5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .value-body { font-size: 0.72rem; line-height: 1.78; color: #6a7c72; }
+
+  /* CONTACT */
+  .contact-block { display: flex; flex-direction: column; gap: 28px; }
+  .contact-intro {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; font-style: italic; line-height: 1.55; color: var(--cream);
+  }
+  .contact-intro strong { font-style: normal; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); }
+  .contact-card {
+    background: var(--panel); border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px;
+    clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  }
+  .contact-fields { display: flex; flex-direction: column; gap: 18px; }
+  .cf-row { display: flex; gap: 14px; }
+  .cf-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cf-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .cf-input {
+    background: var(--steel); border: 1px solid #1e2820;
+    padding: 12px 14px; font-family: 'Space Mono', monospace;
+    font-size: 0.76rem; color: var(--white); outline: none; width: 100%;
+    transition: border-color 0.2s;
+  }
+  .cf-input:focus { border-color: rgba(201,168,76,0.5); }
+  .cf-input::placeholder { color: #3a4840; }
+  .cf-textarea {
+    background: var(--steel); border: 1px solid #1e2820;
+    padding: 12px 14px; font-family: 'Space Mono', monospace;
+    font-size: 0.76rem; color: var(--white); resize: vertical; min-height: 96px;
+    outline: none; width: 100%; transition: border-color 0.2s;
+  }
+  .cf-textarea:focus { border-color: rgba(201,168,76,0.5); }
+  .cf-textarea::placeholder { color: #3a4840; }
+  .cf-submit {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--gold); color: #080c0a; font-weight: 700;
+    padding: 15px 32px; border: none; cursor: pointer; width: 100%; margin-top: 4px;
+    clip-path: polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cf-submit:hover { background: var(--teal); transform: translateY(-2px); }
+  .contact-direct { display: flex; flex-direction: column; gap: 10px; }
+  .cd-item { display: flex; align-items: center; gap: 14px; font-size: 0.76rem; color: #8a9e93; }
+  .cd-icon {
+    width: 34px; height: 34px; background: var(--steel);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem;
+  }
+  .cd-item a { color: var(--gold); text-decoration: none; transition: opacity 0.2s; }
+  .cd-item a:hover { opacity: 0.7; }
+
+  /* PARTNERS */
+  .partners-section { padding: 60px 60px 80px; border-top: 1px solid #131a16; }
+  .partners-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: #3a4840; margin-bottom: 28px; text-align: center; }
+  .partners-row { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .partner-pill {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.12em;
+    color: #2a3830; padding: 7px 18px; border: 1px solid #1a2420;
+    transition: color 0.2s, border-color 0.2s; cursor: default;
+  }
+  .partner-pill:hover { color: var(--gold); border-color: rgba(201,168,76,0.35); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); padding: 44px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #131a16;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px; }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.6rem; color: #3a4840; letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: #3a4840; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px;
+    background: var(--gold); color: #080c0a;
+    font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 13px 22px; z-index: 1000;
+    clip-path: polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+    transform: translateY(80px); opacity: 0; transition: transform 0.35s ease, opacity 0.35s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* FADE-UP */
+  .fade-up { opacity: 0; transform: translateY(28px); animation: fadeUp 0.7s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .fade-up:nth-child(2) { animation-delay: 0.15s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.45s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 18px 20px; }
+    .hero, .about-section, .mission-section { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 20px 56px; }
+    .hero-right { padding: 0 20px 48px; }
+    .about-section { padding: 80px 20px; }
+    .pillars-section, .partners-section { padding-left: 20px; padding-right: 20px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillars-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .impact-section { flex-direction: column; align-items: flex-start; padding: 60px 20px; }
+    .impact-metrics { gap: 28px; flex-wrap: wrap; }
+    .page2-hero { padding: 120px 20px 60px; }
+    .mission-section { padding: 60px 20px; }
+    .footer { flex-direction: column; gap: 16px; text-align: center; padding: 36px 20px; }
+    .cf-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage(1)">
+    <div class="logo-bolt"></div>
+    ROCKSTAR<span>WATTS</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage(1)">Home</a>
+    <a onclick="goTo2('mission')">Mission</a>
+    <a onclick="goTo2('contact')">Contact</a>
+    <a class="nav-cta" onclick="showPage(2)">Join Us →</a>
+  </div>
+</nav>
+
+<!-- ═══ PAGE 1 ═══ -->
+<div class="page active" id="page1">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag fade-up">Nairobi, Kenya · Est. 2024</div>
+      <h1 class="hero-title fade-up">
+        POWER<br>THE<br><span class="accent">FUTURE</span><br><span class="teal">NOW.</span>
+      </h1>
+      <p class="hero-desc fade-up">
+        Rockstar Watts is a Nairobi-based non-profit igniting a clean energy revolution across Africa — turning geological insight and radical innovation into sustainable power for every community.
+      </p>
+      <div class="hero-actions fade-up">
+        <button class="btn-primary" onclick="showPage(2)">Get Involved</button>
+        <button class="btn-ghost" onclick="document.querySelector('.about-section').scrollIntoView({behavior:'smooth'})">Our Work ↓</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-block">
+        <div class="stat"><span class="stat-num">47M+</span><span class="stat-label">Kenyans to reach</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Active programs</span></div>
+        <div class="stat"><span class="stat-num">0%</span><span class="stat-label">Carbon target</span></div>
+      </div>
+      <div class="scroll-line">
+        <span>Scroll</span>
+        <div class="scroll-line-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span class="marquee-item">Solar Power <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Geothermal Energy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Wind Innovation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Community Microgrids <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Clean Cooking <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Energy Access <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Research & Policy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Youth Leadership <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Solar Power <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Geothermal Energy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Wind Innovation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Community Microgrids <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Clean Cooking <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Energy Access <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Research & Policy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Youth Leadership <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">GEOLOGY<br>MEETS <em>GENIUS</em></h2>
+      <p class="section-body">
+        Founded by a geology graduate student with a passion for the earth's untapped energy potential, Rockstar Watts bridges the gap between scientific knowledge and real-world clean energy deployment in East Africa.
+      </p>
+      <p class="section-body">
+        We believe Africa's geological wealth — from the Great Rift Valley's geothermal reserves to vast solar corridors — is the key to powering a continent sustainably, equitably, and boldly.
+      </p>
+      <button class="btn-primary" onclick="showPage(2)" style="margin-top:8px;">Our Mission →</button>
+    </div>
+    <div class="about-visual">
+      <p class="about-quote">
+        "The same forces that shaped the <span>Great Rift Valley</span> can power the next generation — we just have to be bold enough to harness them."
+      </p>
+      <div class="founder-info">
+        <div class="founder-avatar">RW</div>
+        <div>
+          <div class="founder-name">Rockstar Watts Foundation</div>
+          <div class="founder-role">Geology & Clean Energy · Nairobi, Kenya · +254 740 415 953</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars-section">
+    <div class="pillars-header">
+      <div>
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">THREE PILLARS<br>OF <em>IMPACT</em></h2>
+      </div>
+      <p style="font-size:0.76rem;color:#3a4840;max-width:240px;line-height:1.7;text-align:right;">Every program is designed to be replicable, scalable, and rooted in local expertise.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <circle cx="19" cy="19" r="13" stroke="#c9a84c" stroke-width="1.4"/>
+            <path d="M19 6 L19 32 M6 19 L32 19" stroke="#c9a84c" stroke-width="1.4"/>
+            <circle cx="19" cy="19" r="3" fill="#c9a84c"/>
+          </svg>
+        </div>
+        <span class="pillar-num">01</span>
+        <h3 class="pillar-title">Geothermal Research</h3>
+        <p class="pillar-body">Leveraging Kenya's position on the East African Rift to unlock scalable geothermal solutions. We partner with universities to translate research into deployable energy projects.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <rect x="5" y="5" width="28" height="28" rx="2" stroke="#2ec4a5" stroke-width="1.4"/>
+            <path d="M5 19 L33 19 M19 5 L19 33" stroke="#2ec4a5" stroke-width="1.4"/>
+            <rect x="14" y="14" width="10" height="10" stroke="#2ec4a5" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <span class="pillar-num">02</span>
+        <h3 class="pillar-title">Solar Microgrids</h3>
+        <p class="pillar-body">Designing and deploying off-grid solar microgrid systems for underserved schools, clinics, and households. Each installation trains local technicians, creating lasting energy sovereignty.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <path d="M19 4 L23 15 L34 15 L25 22 L28 33 L19 26 L10 33 L13 22 L4 15 L15 15 Z" stroke="#c9a84c" stroke-width="1.4" fill="none"/>
+          </svg>
+        </div>
+        <span class="pillar-num">03</span>
+        <h3 class="pillar-title">Youth Advocacy</h3>
+        <p class="pillar-body">Training the next generation of African clean energy leaders through STEM workshops, innovation bootcamps, and a student ambassador network across East Africa's universities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <div class="impact-section">
+    <h2 class="impact-title">MEASURABLE<br><em>IMPACT.</em><br>REAL CHANGE.</h2>
+    <div class="impact-metrics">
+      <div class="metric"><span class="metric-num">12K+</span><span class="metric-label">Households targeted</span></div>
+      <div class="metric"><span class="metric-num">85%</span><span class="metric-label">Renewable mix goal</span></div>
+      <div class="metric"><span class="metric-num">200+</span><span class="metric-label">Youth trained</span></div>
+      <div class="metric"><span class="metric-num">8</span><span class="metric-label">Counties active</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">⚡ ROCKSTAR<span>WATTS</span></div>
+    <div class="footer-copy">© 2024 Rockstar Watts Foundation · Nairobi, Kenya</div>
+    <div class="footer-links">
+      <a onclick="showPage(1)">Home</a>
+      <a onclick="goTo2('contact')">Contact</a>
+      <a onclick="showPage(2)">Donate</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ PAGE 2 ═══ -->
+<div class="page" id="page2">
+
+  <section class="page2-hero">
+    <div class="section-tag">Our Purpose</div>
+    <h1 class="page2-title">MISSION &<br><span>VALUES</span><br>CONTACT.</h1>
+    <p class="page2-sub">We exist to make clean energy a reality for every African community — through science, community-led innovation, and unapologetic ambition.</p>
+  </section>
+
+  <section class="mission-section" id="mission">
+    <div>
+      <div class="section-tag">Core Values</div>
+      <h2 class="section-title" style="margin-bottom:32px;">WHAT WE<br><em>Stand For</em></h2>
+      <div class="mission-values">
+        <div class="value-row">
+          <div class="value-marker">01</div>
+          <div>
+            <div class="value-title">Scientific Integrity</div>
+            <div class="value-body">Every initiative is grounded in geological and environmental data. We apply rigorous Earth science to identify the most effective clean energy sites and solutions across the region.</div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-marker">02</div>
+          <div>
+            <div class="value-title">Community-First Design</div>
+            <div class="value-body">No project launches without deep community consultation. Local knowledge is as important as technical expertise — sustainable energy must be owned and maintained by the people it serves.</div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-marker">03</div>
+          <div>
+            <div class="value-title">Radical Innovation</div>
+            <div class="value-body">We adapt, prototype, and iterate. From portable solar kits to geothermal pilot projects, Rockstar Watts is East Africa's clean energy experiment lab.</div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-marker">04</div>
+          <div>
+            <div class="value-title">Inspirational Leadership</div>
+            <div class="value-body">We elevate African voices in global sustainability conversations. Our team represents the next generation of energy leaders — bold, data-driven, and unapologetically optimistic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-block" id="contact">
+      <p class="contact-intro">Ready to <strong>PLUG IN?</strong><br>Let's build the clean energy future together.</p>
+      <div class="contact-card">
+        <div class="contact-fields">
+          <div class="cf-row">
+            <div class="cf-group">
+              <label class="cf-label">First Name</label>
+              <input class="cf-input" type="text" placeholder="Your name" id="cf-name">
+            </div>
+            <div class="cf-group">
+              <label class="cf-label">Email</label>
+              <input class="cf-input" type="email" placeholder="your@email.com" id="cf-email">
+            </div>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">How would you like to help?</label>
+            <input class="cf-input" type="text" placeholder="Volunteer / Donate / Partner / Research" id="cf-role">
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Message</label>
+            <textarea class="cf-textarea" placeholder="Tell us about your interest in clean energy..." id="cf-msg"></textarea>
+          </div>
+          <button class="cf-submit" onclick="handleSubmit()">Send Message ⚡</button>
+        </div>
+      </div>
+      <div class="contact-direct">
+        <div class="cd-item"><div class="cd-icon">📍</div><span>Nairobi, Kenya — East African Clean Energy Hub</span></div>
+        <div class="cd-item"><div class="cd-icon">📞</div><span>Call or WhatsApp: <a href="tel:+254740415953">+254 740 415 953</a></span></div>
+        <div class="cd-item"><div class="cd-icon">✉️</div><span>Email: <a href="mailto:hello@rockstarwatts.org">hello@rockstarwatts.org</a></span></div>
+        <div class="cd-item"><div class="cd-icon">🌍</div><span>Operating across East Africa · Registered in Kenya</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners-section">
+    <p class="partners-label">Aligned with global sustainability goals</p>
+    <div class="partners-row">
+      <div class="partner-pill">UN SDG 7</div>
+      <div class="partner-pill">Africa Climate Summit</div>
+      <div class="partner-pill">IRENA Africa</div>
+      <div class="partner-pill">Kenya Green Economy</div>
+      <div class="partner-pill">SEFORALL</div>
+      <div class="partner-pill">East Africa Power Pool</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">⚡ ROCKSTAR<span>WATTS</span></div>
+    <div class="footer-copy">© 2024 Rockstar Watts Foundation · Nairobi, Kenya</div>
+    <div class="footer-links">
+      <a onclick="showPage(1)">Home</a>
+      <a onclick="goTo2('contact')">Contact</a>
+      <a onclick="showPage(2)">Donate</a>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Message sent! We'll be in touch ⚡</div>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    ring.style.left = mx + 'px'; ring.style.top = my + 'px';
+  });
+
+  function showPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goTo2(id) {
+    showPage(2);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 220);
+  }
+
+  function handleSubmit() {
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    if (!name || !email) { alert('Please fill in your name and email.'); return; }
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+    ['cf-name','cf-email','cf-role','cf-msg'].forEach(id => document.getElementById(id).value = '');
+  }
+</script>
+</body>
+</html>
